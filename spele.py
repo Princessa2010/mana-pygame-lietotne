@@ -11,24 +11,27 @@ import random
 
 pygame.init()
 
-# --- 1. IESTATĪJUMI (DROŠI MAINI ŠĪS VĒRTĪBAS!) ---
-PLATUMS = 600
-AUGSTUMS = 400
-FONA_KRASA = (25, 30, 45)        # Tumši zils fons (R, G, B)
+# --- 1. IESTATĪJUMI  ---
+PLATUMS = 800
+AUGSTUMS = 600
+FONA_KRASA = (51, 0, 102)        #violets
 SPELETAJA_KRASA = (50, 200, 120) # Zaļš spēlētājs
 MONETAS_KRASA = (255, 215, 0)    # Zelta monēta
 TEKSTA_KRASA = (255, 255, 255)   # Balts teksts
-ATRUMS = 5                       # Spēlētāja kustības ātrums
+ATRUMS = 7                       # Spēlētāja kustības ātrums
 
 # --- 2. LOGA UN OBJEKTU IZVEIDE ---
 ekrans = pygame.display.set_mode((PLATUMS, AUGSTUMS))
-pygame.display.set_caption("Monētu vācējs v0.1")
+pygame.display.set_caption("Nokēri haosu")
 pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("Arial", 24, bold=True)
 
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 180, 40, 40)
-moneta = pygame.Rect(random.randint(20, PLATUMS - 45), random.randint(50, AUGSTUMS - 45), 25, 25)
+moneta = pygame.image.load("sss.png")
+moneta = pygame.transform.scale(
+    moneta, (30, 30)
+)
 punkti = 0
 
 # --- 3. GALVENAIS SPĒLES CIKLS ---
