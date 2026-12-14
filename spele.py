@@ -1,10 +1,3 @@
-# ==============================================================================
-# MONĒTU VĀCĒJS v0.1 (Sākuma spēle 10. klasei ar Pygame)
-# ==============================================================================
-# Pirms palaišanas terminālī uzinstalē pygame:
-#     python -m pip install pygame
-# Vadība: bultiņu taustiņi (← ↑ ↓ →). Mērķis: savākt dzeltenās monētas!
-# ==============================================================================
 
 import pygame
 import random
@@ -28,10 +21,11 @@ fonts = pygame.font.SysFont("Arial", 24, bold=True)
 
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 180, 40, 40)
-moneta = pygame.image.load("sss.png")
-moneta = pygame.transform.scale(
-    moneta, (30, 30)
-)
+moneta_att = pygame.image.load("sss.png")
+moneta = pygame.transform.scale(moneta, (30, 30))
+moneta = moneta_att.get_rect()
+moneta.x = 280
+moneta.y = 180
 punkti = 0
 
 # --- 3. GALVENAIS SPĒLES CIKLS ---
@@ -62,7 +56,7 @@ while darbojas:
     # D) Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
     pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
-    pygame.draw.ellipse(ekrans, MONETAS_KRASA, moneta)
+    ekrans.blit(moneta_att, moneta)
 
     teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
