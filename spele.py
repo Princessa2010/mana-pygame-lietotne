@@ -8,7 +8,7 @@ pygame.init()
 PLATUMS = 800
 AUGSTUMS = 600
 FONA_KRASA = (51, 0, 102)        #violets
-SPELETAJA_KRASA = (50, 200, 120) # Zaļš spēlētājs
+SPELETAJA_KRASA = (178, 102, 255) 
 MONETAS_KRASA = (255, 215, 0)    # Zelta monēta
 TEKSTA_KRASA = (255, 255, 255)   # Balts teksts
 ATRUMS = 7                       # Spēlētāja kustības ātrums
