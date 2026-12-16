@@ -22,7 +22,7 @@ fonts = pygame.font.SysFont("Arial", 24, bold=True)
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 180, 40, 40)
 moneta_att = pygame.image.load("sss.png")
-moneta = pygame.transform.scale(moneta_att, (30, 30))
+moneta_att = pygame.transform.scale(moneta_att, (40, 40))
 moneta = moneta_att.get_rect()
 moneta.x = 280
 moneta.y = 180
@@ -75,8 +75,11 @@ while darbojas:
 
     if punkti >= 20:
         uzvara = fonts.render("Tu uzvarēji!", True, (250, 15, 0))
-        ekrans.blit(uzvara, PLATUMS // 2 + 90, AUGSTUMS // 2 + 20)
-
+        ekrans.blit(uzvara, (300, 280))
+        pygame.display.flip()
+        pygame.time.wait(2000)
+        darbojas = False
+        
     # D) Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
     pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
