@@ -38,6 +38,8 @@ speletaja_dzive = True
 # --- 3. GALVENAIS SPĒLES CIKLS ---
 darbojas = True
 while darbojas:
+    speletaja_dzive = True
+
     # A) Notikumu pārbaude (loga aizvēršana)
     for notikums in pygame.event.get():
         if notikums.type == pygame.QUIT:
