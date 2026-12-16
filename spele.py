@@ -22,11 +22,18 @@ fonts = pygame.font.SysFont("Arial", 24, bold=True)
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 180, 40, 40)
 moneta_att = pygame.image.load("sss.png")
-moneta = pygame.transform.scale(moneta, (30, 30))
+moneta = pygame.transform.scale(moneta_att, (30, 30))
 moneta = moneta_att.get_rect()
 moneta.x = 280
 moneta.y = 180
 punkti = 0
+
+# Krītošais objekts
+ienaidnieks = pygame.Rect(400, 0, 35, 35)
+IENAIDNIEKA_KRASA = (255, 0, 0)
+IENAIDNIEKA_ATRUMS = 5
+
+speletaja_dzive = True
 
 # --- 3. GALVENAIS SPĒLES CIKLS ---
 darbojas = True
@@ -47,19 +54,43 @@ while darbojas:
     if taustini[pygame.K_DOWN] and speletajs.bottom < AUGSTUMS:
         speletajs.y += ATRUMS
 
+    # Krītošā objekta kustība
+    ienaidnieks.y += IENAIDNIEKA_ATRUMS
+
+    if ienaidnieks.top > AUGSTUMS:
+        ienaidnieks.y = 0
+        ienaidnieks.x = random.randint(0, PLATUMS - 35)
+
+    # Sadursmes pārbaude
+    if speletajs.colliderect(ienaidnieks):
+        speletava_dzive = False
+
     # C) Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
     if speletajs.colliderect(moneta):
         punkti += 1
         moneta.x = random.randint(20, PLATUMS - 45)
         moneta.y = random.randint(50, AUGSTUMS - 45)
 
+    if punkti >= 20:
+        uzvara = fonts.render("Tu uzvarēji!", True, (250, 15, 0))
+        ekrans.blit(uzvara, PLATUMS // 2 + 90, AUGSTUMS // 2 + 20)
+
     # D) Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
     pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
     ekrans.blit(moneta_att, moneta)
+    pygame.draw.rect(ekrans, IENAIDNIEKA_KRASA, ienaidnieks)
 
     teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
+
+    if not speletaja_dzive:
+      beigu_teksts = fonts.render("Tu zaudēji!", True, (250, 15, 0)) 
+    beigu_teksts = fonts.render("Tu zaudeji!", True, (255, 0, 0))
+    ekrans.blit(beigu_teksts, (300, 280))
+    pygame.display.flip()
+    pygame.time.wait(2000)
+    darbojas = False
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
