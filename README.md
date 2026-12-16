@@ -29,4 +29,4 @@ Spēle nevāc personīgu informāciju, tāpēc tiek ieverot lietotaja privatumu.
 5. Izvēlieties kur to glabāt
 
 ## Spelēs kontrole
-Jāizmanto būltiņus
+- Jāizmanto būltiņas
