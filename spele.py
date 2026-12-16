@@ -38,7 +38,7 @@ speletaja_dzive = True
 # --- 3. GALVENAIS SPĒLES CIKLS ---
 darbojas = True
 while darbojas:
-    speletaja_dzive = True
+    speletaja_dzive = 1
 
     # A) Notikumu pārbaude (loga aizvēršana)
     for notikums in pygame.event.get():
@@ -65,7 +65,7 @@ while darbojas:
 
     # Sadursmes pārbaude
     if speletajs.colliderect(ienaidnieks):
-        speletava_dzive = False
+        speletaja_dzive = speletaja_dzive - 1
 
     # C) Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
     if speletajs.colliderect(moneta):
@@ -86,13 +86,13 @@ while darbojas:
     teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
 
-    if not speletaja_dzive:
-      beigu_teksts = fonts.render("Tu zaudēji!", True, (250, 15, 0)) 
-    beigu_teksts = fonts.render("Tu zaudeji!", True, (255, 0, 0))
-    ekrans.blit(beigu_teksts, (300, 280))
-    pygame.display.flip()
-    pygame.time.wait(2000)
-    darbojas = False
+    if speletaja_dzive == 0:
+        beigu_teksts = fonts.render("Tu zaudēji!", True, (250, 15, 0)) 
+        beigu_teksts = fonts.render("Tu zaudeji!", True, (255, 0, 0))
+        ekrans.blit(beigu_teksts, (300, 280))
+        pygame.display.flip()
+        pygame.time.wait(2000)
+        darbojas = False
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
